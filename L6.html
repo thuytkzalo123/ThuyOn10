@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Bài tập Tiếng Anh: Must & Should (Question 1-30)</title>
+    <style>
+        :root {
+            --primary-blue: #e8f0fe;
+            --dark-blue: #1a73e8;
+            --border-color: #dadce0;
+            --correct-green: #1e8e3e;
+            --wrong-red: #d93025;
+            --trans-color: #5f6368;
+            --hint-bg: #fff8e1;
+            --hint-text: #f57f17;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            height: auto;
+            overflow: auto; 
+        }
+
+        /* === HEADER === */
+        .header {
+            background: white;
+            padding: 10px 20px;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 101;
+            flex-shrink: 0;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5em;
+            cursor: pointer;
+            color: #5f6368;
+            padding: 5px;
+        }
+
+        .header-title {
+            margin: 0;
+            font-size: 1.2em;
+            color: #202124;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background-color: #eee;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+
+        #progress-bar {
+            width: 0%;
+            height: 100%;
+            background-color: var(--dark-blue);
+            border-radius: 4px;
+            transition: width 0.4s ease;
+        }
+
+        /* === MAIN LAYOUT === */
+        .main-container {
+            display: flex;
+            flex: 1;
+            padding: 20px;
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            box-sizing: border-box;
+            overflow: visible;
+        }
+
+        /* === SIDEBAR === */
+        .sidebar {
+            width: 280px;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 100px);
+            overflow-y: auto;
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+            position: sticky;
+            top: 80px;
+            z-index: 1000;
+        }
+
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+        }
+
+        .stats-box {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #eee;
+        }
+        
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+            color: #333;
+        }
+        
+        .stat-value {
+            font-weight: bold;
+            color: var(--dark-blue);
+        }
+
+        .nav-container {
+            flex: 1;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+
+        .question-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+        }
+
+        .q-num {
+            aspect-ratio: 1;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.9em;
+            background: #fff;
+        }
+
+        .q-num.done-correct { background-color: #e6f4ea; border-color: var(--correct-green); color: var(--correct-green); font-weight: bold; }
+        .q-num.done-wrong { background-color: #fce8e6; border-color: var(--wrong-red); color: var(--wrong-red); font-weight: bold; }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--dark-blue);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1em;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* === QUIZ AREA === */
+        .quiz-area {
+            flex: 1;
+            padding-bottom: 20px;
+        }
+
+        .question-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .question-text {
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-bottom: 12px;
+            line-height: 1.5;
+            color: #202124;
+        }
+
+        .btn-hint-toggle {
+            align-self: flex-start;
+            background-color: white;
+            border: 1px solid #ffb74d;
+            color: #f57f17;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+
+        .hint-content {
+            display: none;
+            background-color: #fff3e0;
+            border-left: 4px solid #ffb74d;
+            padding: 10px 15px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            font-size: 0.95em;
+            color: #e65100;
+        }
+        .hint-content.show { display: block; animation: fadeIn 0.3s; }
+
+        .options-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .option-btn {
+            padding: 14px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: white;
+            text-align: left;
+            cursor: pointer;
+            font-size: 1em;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.4;
+            transition: background-color 0.2s;
+        }
+
+        .option-btn:active { background-color: #f1f3f4; }
+        .option-btn.disabled { cursor: default; opacity: 0.9; }
+        .option-btn.correct { background-color: #e6f4ea; border-color: var(--correct-green); color: var(--correct-green); }
+        .option-btn.wrong { background-color: #fce8e6; border-color: var(--wrong-red); color: var(--wrong-red); }
+
+        .btn-trans-toggle {
+            margin-top: 15px;
+            align-self: flex-start;
+            background: #f1f3f4;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            color: #555;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .btn-trans-toggle:disabled { opacity: 0.5; background-color: #eee; cursor: not-allowed; }
+
+        .trans-text {
+            display: none;
+            color: var(--trans-color);
+            font-style: italic;
+            font-size: 0.95em;
+            margin-top: 5px;
+            font-weight: normal;
+            border-top: 1px dashed #eee;
+            padding-top: 4px;
+        }
+        .trans-text.show { display: block; animation: fadeIn 0.3s; }
+
+        /* === ENHANCED EXPLANATION BOX === */
+        .explanation-box {
+            margin-top: 16px;
+            padding: 16px;
+            border-radius: 8px;
+            display: none;
+            font-size: 0.95em;
+            line-height: 1.6;
+            animation: fadeIn 0.3s;
+        }
+        .explanation-box.exp-correct {
+            background-color: #f1f8f4;
+            border-left: 4px solid var(--correct-green);
+            color: #1e4620;
+        }
+        .explanation-box.exp-wrong {
+            background-color: #fff8f7;
+            border-left: 4px solid var(--wrong-red);
+            color: #5c1914;
+        }
+        .exp-header {
+            font-weight: bold;
+            font-size: 1.02em;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .exp-list {
+            margin: 0;
+            padding-left: 18px;
+            color: #333;
+        }
+        .exp-list li {
+            margin-bottom: 5px;
+        }
+        .exp-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        /* === MODAL === */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            animation: zoomIn 0.3s;
+        }
+        .modal-score { font-size: 3.5em; font-weight: bold; color: var(--dark-blue); margin: 10px 0; }
+        .modal-details { margin: 20px 0; background: #f8f9fa; padding: 15px; border-radius: 8px; }
+        .modal-btn { padding: 12px 30px; background: var(--dark-blue); color: white; border: none; border-radius: 8px; font-size: 1.1em; cursor: pointer; width: 100%; }
+
+        /* === RESPONSIVE FIXES === */
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            .main-container { padding: 10px; display: block; height: auto; overflow: visible; }
+            .sidebar { position: fixed; top: 0; left: 0; width: 80%; max-width: 300px; height: 100%; margin: 0; border-radius: 0; border: none; transform: translateX(-100%); box-shadow: 2px 0 10px rgba(0,0,0,0.2); }
+            .sidebar.active { transform: translateX(0); }
+            .sidebar-overlay.active { display: block; }
+            .quiz-area { padding: 0; height: auto; overflow: visible; margin-bottom: 50px; }
+            .question-card { padding: 15px; margin-bottom: 15px; }
+            .options-list { grid-template-columns: 1fr; }
+            .header-title { font-size: 1em; }
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes zoomIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="header-top">
+            <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+            <h2 class="header-title">Bài tập Tiếng Anh: Must & Should (Question 1-30)</h2>
+        </div>
+        <div class="progress-container">
+            <div id="progress-bar"></div>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+        <div class="sidebar" id="sidebar">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h3 style="margin:0 0 10px 0; color:#444">Thống kê</h3>
+                <span onclick="toggleSidebar()" style="cursor:pointer; font-size:1.5em; color:#888; padding: 5px;" class="mobile-only">✕</span>
+            </div>
+            
+            <div class="stats-box">
+                <div class="stat-item">
+                    <span>Số câu đúng:</span>
+                    <span class="stat-value"><span id="stat-correct">0</span>/<span id="stat-total">30</span></span>
+                </div>
+                <div class="stat-item">
+                    <span>Điểm số:</span>
+                    <span class="stat-value"><span id="stat-score">0.0</span>/10</span>
+                </div>
+            </div>
+
+            <div class="nav-container">
+                <h4 style="margin:0 0 10px 0;">Câu hỏi</h4>
+                <div class="question-grid" id="q-nav"></div>
+            </div>
+
+            <button class="btn-submit" onclick="submitQuiz()">Nộp bài</button>
+        </div>
+
+        <div class="quiz-area" id="quiz-container"></div>
+    </div>
+
+    <div class="modal-overlay" id="result-modal">
+        <div class="modal-content">
+            <h2 style="color: #444; margin-top:0">Kết Quả</h2>
+            <div>Điểm số của bạn</div>
+            <div class="modal-score" id="final-score">0.0</div>
+            
+            <div class="modal-details">
+                <p>Số câu đúng: <b id="final-correct">0</b> / <span id="final-total">30</span></p>
+                <p>Xếp loại: <b id="final-rank" style="color: #e65100">---</b></p>
+            </div>
+            
+            <button class="modal-btn" onclick="closeModal()">Xem lại bài</button>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                q: "You must ______ your homework before going to bed.",
+                qVi: "Bạn phải ______ bài tập về nhà trước khi đi ngủ.",
+                key: ["must + V(nguyên thể)"],
+                opts: ["do", "doing", "to do", "does"],
+                optsVi: ["làm (nguyên thể)", "đang làm (V-ing)", "để làm (to V)", "làm (chia ngôi thứ 3)"],
+                correct: 0,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Động từ khuyết thiếu <b>must</b> đứng ngay trước chỗ trống.</li>
+                    <li><b>Bản chất:</b> Sau tất cả động từ khuyết thiếu (<i>must, should, can...</i>), động từ chính luôn ở dạng nguyên thể không <i>to</i> (<b>V-inf</b>) $\\rightarrow$ chọn <b>do</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>doing</i> (V-ing), <i>to do</i> (có <i>to</i>), và <i>does</i> (chia thì hiện tại đơn).</li>
+                `
+            },
+            {
+                q: "Students shouldn't ______ noise in the library.",
+                qVi: "Học sinh không nên ______ ồn trong thư viện.",
+                key: ["shouldn't + V(nguyên thể)", "make noise"],
+                opts: ["makes", "make", "making", "to make"],
+                optsVi: ["làm (thêm s)", "làm (nguyên thể)", "đang làm (V-ing)", "để làm (to V)"],
+                correct: 1,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Động từ khuyết thiếu dạng phủ định <b>shouldn't</b> (should not).</li>
+                    <li><b>Bản chất:</b> Dù ở thể khẳng định hay phủ định, sau <i>shouldn't</i> vẫn dùng động từ nguyên thể không <i>to</i> $\\rightarrow$ chọn <b>make</b> (cụm <i>make noise</i>: gây ồn).</li>
+                    <li><b>Loại trừ:</b> Loại <i>makes</i> (chia số ít), <i>making</i> (V-ing) và <i>to make</i> (to V).</li>
+                `
+            },
+            {
+                q: "We must ______ on time for class.",
+                qVi: "Chúng ta phải ______ đúng giờ vào lớp.",
+                key: ["must + V(nguyên thể)", "on time (cụm giới từ)"],
+                opts: ["being", "to be", "be", "is"],
+                optsVi: ["đang là (V-ing)", "để là (to V)", "thì/là (nguyên thể)", "là (chia ngôi số ít)"],
+                correct: 2,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Động từ khuyết thiếu <b>must</b> + cụm giới từ chỉ trạng thái <i>on time</i> (đúng giờ).</li>
+                    <li><b>Bản chất:</b> Cần một động từ <i>to be</i> ở dạng nguyên thể đứng sau <i>must</i> $\\rightarrow$ chọn <b>be</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>is</i> (đã chia thì), <i>being</i> (V-ing) và <i>to be</i> (có <i>to</i>).</li>
+                `
+            },
+            {
+                q: "You shouldn't ______ lots of sweets before mealtime.",
+                qVi: "Bạn không nên ______ nhiều đồ ngọt trước bữa ăn.",
+                key: ["shouldn't + V(nguyên thể)"],
+                opts: ["eat", "eating", "to eat", "eats"],
+                optsVi: ["ăn (nguyên thể)", "đang ăn (V-ing)", "để ăn (to V)", "ăn (chia số ít)"],
+                correct: 0,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Động từ khuyết thiếu <b>shouldn't</b>.</li>
+                    <li><b>Bản chất:</b> Công thức <i>shouldn't + V(nguyên thể)</i> $\\rightarrow$ chọn <b>eat</b>.</li>
+                    <li><b>Loại trừ:</b> Loại các dạng biến đổi của động từ là <i>eating</i>, <i>to eat</i> và <i>eats</i>.</li>
+                `
+            },
+            {
+                q: "Visitors mustn't ______ flowers in the national park.",
+                qVi: "Du khách không được phép ______ hoa trong vườn quốc gia.",
+                key: ["mustn't + V(nguyên thể)"],
+                opts: ["to pick", "picking", "picks", "pick"],
+                optsVi: ["để hái (to V)", "đang hái (V-ing)", "hái (chia số ít)", "hái (nguyên thể)"],
+                correct: 3,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Động từ khuyết thiếu <b>mustn't</b> (must not - cấm đoán).</li>
+                    <li><b>Bản chất:</b> Sau <i>mustn't</i> luôn là động từ nguyên thể không <i>to</i> $\\rightarrow$ chọn <b>pick</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>to pick</i> (to V), <i>picking</i> (V-ing) và <i>picks</i> (chia số ít).</li>
+                `
+            },
+            {
+                q: "You should ______ \"Happy New Year\" when meeting people at Tet.",
+                qVi: "Bạn nên ______ \"Chúc mừng năm mới\" khi gặp mọi người vào dịp Tết.",
+                key: ["should + V(nguyên thể)"],
+                opts: ["say", "saying", "to say", "says"],
+                optsVi: ["nói (nguyên thể)", "đang nói (V-ing)", "để nói (to V)", "nói (chia số ít)"],
+                correct: 0,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Động từ khuyết thiếu <b>should</b>.</li>
+                    <li><b>Bản chất:</b> Cấu trúc đưa ra lời khuyên: <i>S + should + V(nguyên thể)</i> $\\rightarrow$ chọn <b>say</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>saying</i> (V-ing), <i>to say</i> (to V) và <i>says</i> (chia số ít).</li>
+                `
+            },
+            {
+                q: "We mustn't ______ litter in the school garden.",
+                qVi: "Chúng ta không được phép ______ rác bừa bãi trong vườn trường.",
+                key: ["mustn't + V(nguyên thể)"],
+                opts: ["throwing", "throw", "to throw", "throws"],
+                optsVi: ["đang vứt (V-ing)", "vứt (nguyên thể)", "để vứt (to V)", "vứt (chia số ít)"],
+                correct: 1,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Động từ khuyết thiếu <b>mustn't</b>.</li>
+                    <li><b>Bản chất:</b> Sau <i>mustn't</i> dùng động từ nguyên thể không <i>to</i> $\\rightarrow$ chọn <b>throw</b> (<i>throw litter</i>: vứt rác).</li>
+                    <li><b>Loại trừ:</b> Loại <i>throwing</i>, <i>to throw</i> và <i>throws</i> vì không giữ dạng nguyên thể.</li>
+                `
+            },
+            {
+                q: "Children should ______ their parents clean the house.",
+                qVi: "Trẻ em nên ______ bố mẹ dọn dẹp nhà cửa.",
+                key: ["should + V(nguyên thể)"],
+                opts: ["to help", "helps", "help", "helping"],
+                optsVi: ["để giúp (to V)", "giúp (chia số ít)", "giúp (nguyên thể)", "đang giúp (V-ing)"],
+                correct: 2,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Động từ khuyết thiếu <b>should</b>.</li>
+                    <li><b>Bản chất:</b> Động từ theo sau <i>should</i> luôn ở dạng nguyên thể không <i>to</i> $\\rightarrow$ chọn <b>help</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>to help</i>, <i>helps</i> và <i>helping</i>.</li>
+                `
+            },
+            {
+                q: "You must ______ a waterproof coat when visiting cold mountains.",
+                qVi: "Bạn phải ______ áo khoác chống thấm nước khi đến thăm vùng núi lạnh giá.",
+                key: ["must + V(nguyên thể)"],
+                opts: ["bring", "bringing", "to bring", "brings"],
+                optsVi: ["mang theo (nguyên thể)", "đang mang (V-ing)", "để mang (to V)", "mang (chia số ít)"],
+                correct: 0,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Động từ khuyết thiếu <b>must</b>.</li>
+                    <li><b>Bản chất:</b> Cấu trúc diễn tả sự bắt buộc/cần thiết: <i>S + must + V(nguyên thể)</i> $\\rightarrow$ chọn <b>bring</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>bringing</i>, <i>to bring</i> và <i>brings</i>.</li>
+                `
+            },
+            {
+                q: "We shouldn't ______ things during Tet holiday.",
+                qVi: "Chúng ta không nên ______ đồ đạc trong dịp nghỉ Tết.",
+                key: ["shouldn't + V(nguyên thể)"],
+                opts: ["breaks", "to break", "breaking", "break"],
+                optsVi: ["làm vỡ (chia số ít)", "để làm vỡ (to V)", "đang làm vỡ (V-ing)", "làm vỡ (nguyên thể)"],
+                correct: 3,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Động từ khuyết thiếu <b>shouldn't</b>.</li>
+                    <li><b>Bản chất:</b> Sau <i>shouldn't</i> dùng động từ nguyên thể không <i>to</i> $\\rightarrow$ chọn <b>break</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>breaks</i>, <i>to break</i> và <i>breaking</i>.</li>
+                `
+            },
+            {
+                q: "We use ______ to say that something is very necessary or important.",
+                qVi: "Chúng ta dùng ______ để nói rằng điều gì đó rất cần thiết hoặc quan trọng.",
+                key: ["very necessary", "important"],
+                opts: ["should", "must", "shouldn't", "mustn't"],
+                optsVi: ["nên", "phải (bắt buộc/rất cần thiết)", "không nên", "không được phép"],
+                correct: 1,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Cụm từ định nghĩa <i>"very necessary or important"</i> (rất cần thiết hoặc quan trọng).</li>
+                    <li><b>Bản chất:</b> <b>must</b> diễn tả sự bắt buộc, thiết yếu từ người nói hoặc quy định $\\rightarrow$ chọn <b>must</b>.</li>
+                    <li><b>Loại trừ:</b> <i>should</i> chỉ mức độ lời khuyên nhẹ nhàng; <i>shouldn't</i> và <i>mustn't</i> mang nghĩa phủ định.</li>
+                `
+            },
+            {
+                q: "We use ______ to say that doing something is NOT allowed (forbidden).",
+                qVi: "Chúng ta dùng ______ để nói rằng việc làm gì đó KHÔNG được phép (bị cấm).",
+                key: ["NOT allowed", "forbidden"],
+                opts: ["must", "should", "mustn't", "shouldn't"],
+                optsVi: ["phải", "nên", "không được phép (cấm)", "không nên"],
+                correct: 2,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Từ khóa <i>"NOT allowed (forbidden)"</i> (không được phép / bị cấm).</li>
+                    <li><b>Bản chất:</b> <b>mustn't</b> (must not) mang ý nghĩa cấm đoán tuyệt đối $\\rightarrow$ chọn <b>mustn't</b>.</li>
+                    <li><b>Loại trừ:</b> <i>shouldn't</i> chỉ là khuyên không nên làm (vẫn có thể làm nếu muốn); <i>must</i> và <i>should</i> mang nghĩa khẳng định.</li>
+                `
+            },
+            {
+                q: "We use ______ for advice on things that are good to do.",
+                qVi: "Chúng ta dùng ______ để đưa ra lời khuyên về những việc tốt nên làm.",
+                key: ["advice", "good to do"],
+                opts: ["mustn't", "should", "must", "shouldn't"],
+                optsVi: ["không được phép", "nên", "phải", "không nên"],
+                correct: 1,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Cụm từ <i>"advice on things that are good to do"</i> (lời khuyên về việc tốt nên làm).</li>
+                    <li><b>Bản chất:</b> <b>should</b> dùng để khuyên nhủ, gợi ý hành động tích cực $\\rightarrow$ chọn <b>should</b>.</li>
+                    <li><b>Loại trừ:</b> <i>must</i> mang tính bắt buộc chứ không phải lời khuyên; <i>mustn't</i> và <i>shouldn't</i> mang nghĩa phủ định.</li>
+                `
+            },
+            {
+                q: "We use ______ for advice on things that are NOT good to do.",
+                qVi: "Chúng ta dùng ______ để đưa ra lời khuyên về những việc KHÔNG tốt để làm.",
+                key: ["advice", "NOT good to do"],
+                opts: ["should", "must", "shouldn't", "mustn't"],
+                optsVi: ["nên", "phải", "không nên", "không được phép"],
+                correct: 2,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Cụm từ <i>"advice on things that are NOT good to do"</i> (lời khuyên về việc không tốt để làm).</li>
+                    <li><b>Bản chất:</b> <b>shouldn't</b> dùng để khuyên ai đó không nên làm điều gì vì không tốt cho họ $\\rightarrow$ chọn <b>shouldn't</b>.</li>
+                    <li><b>Loại trừ:</b> <i>mustn't</i> là sự cấm đoán mang tính luật lệ/nguy hiểm; <i>should</i> và <i>must</i> mang nghĩa khẳng định.</li>
+                `
+            },
+            {
+                q: "Remember, you ______ always be on time for school.",
+                qVi: "Hãy nhớ rằng, bạn ______ luôn luôn đi học đúng giờ.",
+                key: ["Remember", "always be on time for school (nội quy)"],
+                opts: ["must", "shouldn't", "mustn't", "should"],
+                optsVi: ["phải (quy định bắt buộc)", "không nên", "không được phép", "nên"],
+                correct: 0,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Từ nhắc nhở mạnh <i>"Remember"</i> + nội quy trường học <i>"always be on time for school"</i>.</li>
+                    <li><b>Bản chất:</b> Đi học đúng giờ là kỷ luật bắt buộc đối với học sinh $\\rightarrow$ dùng <b>must</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>shouldn't</i> và <i>mustn't</i> vì sai nghĩa; <i>should</i> quá nhẹ so với tính kỷ luật của nội quy nhà trường.</li>
+                `
+            },
+            {
+                q: "You ______ travel alone in high mountains because it is very dangerous.",
+                qVi: "Bạn ______ đi du lịch một mình ở vùng núi cao vì điều đó rất nguy hiểm.",
+                key: ["travel alone in high mountains", "very dangerous"],
+                opts: ["should", "must", "mustn't", "shouldn't"],
+                optsVi: ["nên", "phải", "không được phép (cấm)", "không nên"],
+                correct: 2,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Lý do <i>"because it is very dangerous"</i> (rất nguy hiểm đến tính mạng/an toàn).</li>
+                    <li><b>Bản chất:</b> Với những hành động gây nguy hiểm nghiêm trọng, ta dùng <b>mustn't</b> để nghiêm cấm/cảnh báo mạnh $\\rightarrow$ chọn <b>mustn't</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>should</i> và <i>must</i> vì ngược nghĩa; <i>shouldn't</i> chưa đủ sức nặng cảnh báo nguy hiểm cao.</li>
+                `
+            },
+            {
+                q: "Children ______ eat too many sweets because it is bad for their teeth.",
+                qVi: "Trẻ em ______ ăn quá nhiều đồ ngọt vì điều đó không tốt cho răng của chúng.",
+                key: ["eat too many sweets", "bad for their teeth"],
+                opts: ["must", "shouldn't", "mustn't", "should"],
+                optsVi: ["phải", "không nên", "không được phép", "nên"],
+                correct: 1,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Cụm từ <i>"bad for their teeth"</i> (không tốt cho răng - lời khuyên sức khỏe).</li>
+                    <li><b>Bản chất:</b> Đây là lời khuyên điều gì không tốt nên tránh $\\rightarrow$ chọn <b>shouldn't</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>must</i> và <i>should</i> (ngược nghĩa); <i>mustn't</i> quá nặng nề như luật cấm trong khi đây chỉ là lời khuyên thói quen ăn uống.</li>
+                `
+            },
+            {
+                q: "People ______ decorate their houses with flowers before Tet.",
+                qVi: "Mọi người ______ trang trí nhà cửa bằng hoa trước dịp Tết.",
+                key: ["decorate their houses", "before Tet (phong tục tốt)"],
+                opts: ["should", "mustn't", "shouldn't", "must"],
+                optsVi: ["nên", "không được phép", "không nên", "phải"],
+                correct: 0,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Hoạt động truyền thống tốt đẹp dịp Tết <i>"decorate their houses with flowers"</i>.</li>
+                    <li><b>Bản chất:</b> Trang trí nhà cửa đón Tết là việc tốt nên làm, không phải luật bắt buộc $\\rightarrow$ chọn <b>should</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>mustn't</i> và <i>shouldn't</i> (sai nghĩa); loại <i>must</i> vì không ai bắt buộc phải mua hoa trang trí.</li>
+                `
+            },
+            {
+                q: "Tourists ______ litter when visiting natural wonders.",
+                qVi: "Khách du lịch ______ xả rác bừa bãi khi đến thăm các kỳ quan thiên nhiên.",
+                key: ["litter", "natural wonders (quy định bảo tồn)"],
+                opts: ["should", "must", "mustn't", "shouldn't"],
+                optsVi: ["nên", "phải", "không được phép (cấm)", "không nên"],
+                correct: 2,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Hành vi <i>"litter"</i> (xả rác) tại khu bảo tồn <i>"natural wonders"</i>.</li>
+                    <li><b>Bản chất:</b> Xả rác ở khu di sản/kỳ quan thiên nhiên là hành vi bị nghiêm cấm theo quy định $\\rightarrow$ chọn <b>mustn't</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>should</i> và <i>must</i> (sai nghĩa); <i>shouldn't</i> chỉ mang tính khuyên nhủ nhẹ, chưa đúng tính chất quy định bảo vệ môi trường.</li>
+                `
+            },
+            {
+                q: "You ______ keep quiet when you are in the library.",
+                qVi: "Bạn ______ giữ trật tự khi ở trong thư viện.",
+                key: ["keep quiet", "in the library (nội quy)"],
+                opts: ["should", "mustn't", "shouldn't", "must"],
+                optsVi: ["nên", "không được phép", "không nên", "phải (bắt buộc)"],
+                correct: 3,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Hành động <i>"keep quiet"</i> (giữ im lặng) tại địa điểm có nội quy nghiêm ngặt là <i>"in the library"</i>.</li>
+                    <li><b>Bản chất:</b> Giữ im lặng trong thư viện là quy định bắt buộc đối với mọi người $\\rightarrow$ chọn <b>must</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>mustn't</i> và <i>shouldn't</i> (ngược nghĩa); <i>should</i> nhẹ hơn tính bắt buộc của nội quy thư viện.</li>
+                `
+            },
+            {
+                q: "Children ______ break anything during Tet because it brings bad luck.",
+                qVi: "Trẻ em ______ làm vỡ bất cứ thứ gì trong dịp Tết vì điều đó mang lại xui xẻo.",
+                key: ["break anything during Tet", "brings bad luck (kiêng kỵ)"],
+                opts: ["should", "shouldn't", "must", "mustn't"],
+                optsVi: ["nên", "không nên", "phải", "không được phép"],
+                correct: 1,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Quan niệm dân gian <i>"because it brings bad luck"</i> (mang lại điều không may).</li>
+                    <li><b>Bản chất:</b> Đây là lời khuyên kiêng kỵ theo phong tục truyền thống chứ không phải luật cấm $\\rightarrow$ chọn <b>shouldn't</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>should</i> và <i>must</i> (sai nghĩa); loại <i>mustn't</i> vì không phải quy định pháp luật hay nguy hiểm chết người.</li>
+                `
+            },
+            {
+                q: "You ______ bring a compass when going hiking in the forest.",
+                qVi: "Bạn ______ mang theo la bàn khi đi bộ đường dài trong rừng.",
+                key: ["bring a compass", "hiking in the forest (an toàn thiết yếu)"],
+                opts: ["must", "shouldn't", "mustn't", "should"],
+                optsVi: ["phải (rất cần thiết)", "không nên", "không được phép", "nên"],
+                correct: 0,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Vật dụng sinh tồn <i>"compass"</i> (la bàn) khi đi vào nơi dễ lạc là <i>"in the forest"</i>.</li>
+                    <li><b>Bản chất:</b> Mang la bàn khi đi rừng là điều cực kỳ cần thiết để tránh bị lạc $\\rightarrow$ chọn <b>must</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>shouldn't</i> và <i>mustn't</i> (ngược nghĩa); <i>should</i> không nhấn mạnh được mức độ thiết yếu của vật dụng sinh tồn.</li>
+                `
+            },
+            {
+                q: "Students ______ run about in the classroom.",
+                qVi: "Học sinh ______ chạy nhảy lung tung trong lớp học.",
+                key: ["run about in the classroom (nội quy lớp học)"],
+                opts: ["should", "shouldn't", "must", "mustn't"],
+                optsVi: ["nên", "không nên", "phải", "không được phép (cấm)"],
+                correct: 3,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Hành vi mất trật tự và dễ gây tai nạn <i>"run about in the classroom"</i>.</li>
+                    <li><b>Bản chất:</b> Chạy nhảy trong lớp là hành vi bị cấm trong nội quy lớp học $\\rightarrow$ chọn <b>mustn't</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>should</i> và <i>must</i> (sai nghĩa); <i>shouldn't</i> chưa đủ tính răn đe của nội quy nhà trường.</li>
+                `
+            },
+            {
+                q: "At Tet, we ______ wish our grandparents good health.",
+                qVi: "Vào dịp Tết, chúng ta ______ chúc ông bà dồi dào sức khỏe.",
+                key: ["At Tet", "wish our grandparents good health (phong tục tốt)"],
+                opts: ["shouldn't", "should", "mustn't", "must"],
+                optsVi: ["không nên", "nên", "không được phép", "phải"],
+                correct: 1,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Nét đẹp văn hóa ứng xử ngày Tết <i>"wish our grandparents good health"</i>.</li>
+                    <li><b>Bản chất:</b> Chúc Tết ông bà là việc tốt nên làm thể hiện sự hiếu thảo $\\rightarrow$ chọn <b>should</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>shouldn't</i> và <i>mustn't</i> (sai nghĩa); loại <i>must</i> vì đây là nét đẹp văn hóa tự nguyện, không phải quy định ép buộc.</li>
+                `
+            },
+            {
+                q: "You ______ knock on the door before entering a room.",
+                qVi: "Bạn ______ gõ cửa trước khi bước vào phòng.",
+                key: ["knock on the door before entering (phép lịch sự)"],
+                opts: ["shouldn't", "should", "mustn't", "must"],
+                optsVi: ["không nên", "nên", "không được phép", "phải"],
+                correct: 1,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Phép lịch sự tối thiểu <i>"knock on the door before entering a room"</i>.</li>
+                    <li><b>Bản chất:</b> Gõ cửa trước khi vào phòng là hành động lịch sự, tốt đẹp nên làm $\\rightarrow$ chọn <b>should</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>shouldn't</i> và <i>mustn't</i> (ngược nghĩa); <i>must</i> mang sắc thái ra lệnh cứng nhắc, ít dùng cho lời khuyên phép lịch sự thông thường.</li>
+                `
+            },
+            {
+                q: "Visitors ______ take photos when there is a \"No Photography\" sign.",
+                qVi: "Du khách ______ chụp ảnh khi có biển báo \"Cấm chụp ảnh\".",
+                key: ["\"No Photography\" sign (biển cấm)"],
+                opts: ["should", "must", "mustn't", "shouldn't"],
+                optsVi: ["nên", "phải", "không được phép (cấm)", "không nên"],
+                correct: 2,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Biển báo quy định <i>"No Photography" sign</i> (Cấm chụp ảnh).</li>
+                    <li><b>Bản chất:</b> Khi đã có biển cấm chính thức, hành động chụp ảnh là vi phạm quy định $\\rightarrow$ chọn <b>mustn't</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>should</i> và <i>must</i> (sai nghĩa); <i>shouldn't</i> không thể hiện được tính chất cấm đoán của biển báo.</li>
+                `
+            },
+            {
+                q: "You ______ eat or drink inside the library.",
+                qVi: "Bạn ______ ăn hoặc uống bên trong thư viện.",
+                key: ["eat or drink inside the library (nội quy cấm)"],
+                opts: ["should", "shouldn't", "must", "mustn't"],
+                optsVi: ["nên", "không nên", "phải", "không được phép (cấm)"],
+                correct: 3,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Hành động <i>"eat or drink"</i> tại khu vực bảo quản sách <i>"inside the library"</i>.</li>
+                    <li><b>Bản chất:</b> Ăn uống trong thư viện là điều bị nghiêm cấm để tránh làm hỏng sách và gây mất vệ sinh $\\rightarrow$ chọn <b>mustn't</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>should</i> và <i>must</i> (sai nghĩa); <i>shouldn't</i> quá nhẹ so với nội quy thư viện.</li>
+                `
+            },
+            {
+                q: "You ______ bring only necessary things for the camping trip.",
+                qVi: "Bạn ______ chỉ mang theo những thứ cần thiết cho chuyến cắm trại.",
+                key: ["only necessary things", "camping trip"],
+                opts: ["must", "shouldn't", "mustn't", "should"],
+                optsVi: ["phải (rất cần thiết)", "không nên", "không được phép", "nên"],
+                correct: 0,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Nhấn mạnh <i>"only necessary things"</i> (chỉ những thứ thực sự cần thiết) cho chuyến đi xa.</li>
+                    <li><b>Bản chất:</b> Việc giới hạn hành lý gọn nhẹ, đúng đồ dùng thiết yếu là nguyên tắc bắt buộc khi đi cắm trại $\\rightarrow$ chọn <b>must</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>shouldn't</i> và <i>mustn't</i> (ngược nghĩa); <i>must</i> nhấn mạnh tính kỷ luật và cần thiết cao hơn <i>should</i> trong ngữ cảnh chuẩn bị hành trang.</li>
+                `
+            },
+            {
+                q: "Children ______ ask for lucky money from adults.",
+                qVi: "Trẻ em ______ đòi tiền lì xì từ người lớn.",
+                key: ["ask for lucky money (cách ứng xử không lịch sự)"],
+                opts: ["should", "shouldn't", "must", "mustn't"],
+                optsVi: ["nên", "không nên", "phải", "không được phép"],
+                correct: 1,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Hành vi ứng xử <i>"ask for lucky money"</i> (vòi vĩnh/đòi tiền lì xì).</li>
+                    <li><b>Bản chất:</b> Đòi tiền lì xì là hành động thiếu tế nhị, không đẹp trong văn hóa ngày Tết nên trẻ em được khuyên không nên làm $\\rightarrow$ chọn <b>shouldn't</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>should</i> và <i>must</i> (sai nghĩa); <i>mustn't</i> mang tính luật cấm, không phù hợp bằng lời khuyên giáo dục lễ phép (<i>shouldn't</i>).</li>
+                `
+            },
+            {
+                q: "We ______ help our parents clean the house before Tet.",
+                qVi: "Chúng ta ______ giúp bố mẹ dọn dẹp nhà cửa trước dịp Tết.",
+                key: ["help our parents clean the house (việc tốt nên làm)"],
+                opts: ["shouldn't", "should", "mustn't", "must"],
+                optsVi: ["không nên", "nên", "không được phép", "phải"],
+                correct: 1,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Hành động tích cực <i>"help our parents clean the house"</i> (giúp đỡ bố mẹ).</li>
+                    <li><b>Bản chất:</b> Phụ giúp gia đình dọn dẹp đón Tết là việc tốt nên làm $\\rightarrow$ chọn <b>should</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>shouldn't</i> và <i>mustn't</i> (sai nghĩa); <i>must</i> mang tính ép buộc nặng nề, không tự nhiên bằng lời khuyên tự giác (<i>should</i>).</li>
+                `
+            }
+        ];
+
+        let answeredSet = new Set();
+        let correctCount = 0;
+        const totalCount = quizData.length;
+
+        function initQuiz() {
+            const container = document.getElementById('quiz-container');
+            const nav = document.getElementById('q-nav');
+            document.getElementById('stat-total').innerText = totalCount;
+            document.getElementById('final-total').innerText = totalCount;
+
+            quizData.forEach((item, index) => {
+                const displayIndex = index + 1;
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                card.id = `q-card-${index}`;
+                
+                card.innerHTML = `
+                    <div class="question-text">
+                        Question ${displayIndex}. ${item.q}
+                        <div class="trans-text" id="trans-q-${index}">${item.qVi}</div>
+                    </div>
+
+                    <button class="btn-hint-toggle" onclick="toggleHint(${index})">
+                        💡 Gợi ý
+                    </button>
+                    <div class="hint-content" id="hint-box-${index}">
+                        <strong>Keywords:</strong> ${item.key.join('; ')}
+                    </div>
+
+                    <div class="options-list">
+                        ${item.opts.map((opt, i) => `
+                            <button class="option-btn" onclick="checkAnswer(this, ${index}, ${i})">
+                                <span><b>${String.fromCharCode(65 + i)}.</b> ${opt}</span>
+                                <span class="trans-text" id="trans-opt-${index}-${i}">(${item.optsVi[i]})</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                    
+                    <div class="explanation-box" id="exp-${index}"></div>
+
+                    <button class="btn-trans-toggle" id="btn-trans-${index}" onclick="toggleTrans(${index})" disabled title="Hãy chọn đáp án trước để xem dịch nghĩa">
+                        🔒 Dịch nghĩa
+                    </button>
+                `;
+                container.appendChild(card);
+
+                const qNum = document.createElement('div');
+                qNum.className = 'q-num';
+                qNum.id = `nav-${index}`;
+                qNum.innerText = displayIndex;
+                qNum.onclick = () => {
+                    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    if(window.innerWidth <= 768) toggleSidebar();
+                };
+                nav.appendChild(qNum);
+            });
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+            
+            if(sidebar.classList.contains('active')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        function toggleHint(index) {
+            document.getElementById(`hint-box-${index}`).classList.toggle('show');
+        }
+
+        function setTransState(index, show) {
+            const qTrans = document.getElementById(`trans-q-${index}`);
+            const btn = document.getElementById(`btn-trans-${index}`);
+            
+            if (show) {
+                qTrans.classList.add('show');
+                for (let i = 0; i < 4; i++) {
+                    const optTrans = document.getElementById(`trans-opt-${index}-${i}`);
+                    if(optTrans) optTrans.classList.add('show');
+                }
+                btn.innerHTML = '🌐 Ẩn dịch nghĩa';
+                btn.style.backgroundColor = '#e8f0fe';
+                btn.style.color = '#1a73e8';
+            } else {
+                qTrans.classList.remove('show');
+                for (let i = 0; i < 4; i++) {
+                    const optTrans = document.getElementById(`trans-opt-${index}-${i}`);
+                    if(optTrans) optTrans.classList.remove('show');
+                }
+                btn.innerHTML = '🌐 Dịch nghĩa';
+                btn.style.backgroundColor = '#f1f3f4';
+                btn.style.color = '#555';
+            }
+        }
+
+        function toggleTrans(index) {
+            const qTrans = document.getElementById(`trans-q-${index}`);
+            const isCurrentlyShown = qTrans.classList.contains('show');
+            setTransState(index, !isCurrentlyShown);
+        }
+
+        function updateStats() {
+            document.getElementById('stat-correct').innerText = correctCount;
+            const score = (correctCount / totalCount * 10).toFixed(1);
+            document.getElementById('stat-score').innerText = score;
+        }
+
+        function checkAnswer(btn, qIndex, optIndex) {
+            if (answeredSet.has(qIndex)) return;
+            answeredSet.add(qIndex);
+
+            const buttons = btn.parentElement.querySelectorAll('.option-btn');
+            const correctIndex = quizData[qIndex].correct;
+            const expBox = document.getElementById(`exp-${qIndex}`);
+            const transBtn = document.getElementById(`btn-trans-${qIndex}`);
+            const navNum = document.getElementById(`nav-${qIndex}`);
+
+            if (transBtn.hasAttribute('disabled')) {
+                transBtn.removeAttribute('disabled');
+                transBtn.innerHTML = '🌐 Dịch nghĩa';
+            }
+
+            const isCorrect = (optIndex === correctIndex);
+
+            if (isCorrect) {
+                btn.classList.add('correct');
+                navNum.classList.add('done-correct');
+                correctCount++;
+                expBox.classList.add('exp-correct');
+                expBox.innerHTML = `
+                    <span class="exp-header">✅ Chính xác! Cùng chốt lại kiến thức nhé:</span>
+                    <ul class="exp-list">${quizData[qIndex].exp}</ul>
+                `;
+            } else {
+                btn.classList.add('wrong');
+                navNum.classList.add('done-wrong');
+                buttons[correctIndex].classList.add('correct');
+                expBox.classList.add('exp-wrong');
+                expBox.innerHTML = `
+                    <span class="exp-header">❌ Chưa chính xác! Xem lỗi sai thường gặp ở câu này:</span>
+                    <ul class="exp-list">${quizData[qIndex].exp}</ul>
+                `;
+                // Tự động mở dịch nghĩa khi chọn sai để học sinh đối chiếu ngữ cảnh
+                setTransState(qIndex, true);
+            }
+
+            updateStats();
+            buttons.forEach(b => b.classList.add('disabled'));
+
+            const percent = (answeredSet.size / quizData.length) * 100;
+            document.getElementById('progress-bar').style.width = percent + '%';
+
+            expBox.style.display = 'block';
+        }
+
+        function submitQuiz() {
+            if (window.innerWidth <= 768) {
+                toggleSidebar();
+            }
+            
+            if (answeredSet.size < totalCount) {
+                const confirmSubmit = confirm(`Bạn mới làm ${answeredSet.size}/${totalCount} câu. Bạn có chắc muốn nộp bài không?`);
+                if (!confirmSubmit) return;
+            }
+
+            const score = (correctCount / totalCount * 10).toFixed(1);
+            let rank = "";
+            if(score >= 9) rank = "Xuất sắc (Excellent)";
+            else if(score >= 8) rank = "Giỏi (Good)";
+            else if(score >= 6.5) rank = "Khá (Fair)";
+            else if(score >= 5) rank = "Trung bình (Average)";
+            else rank = "Cần cố gắng thêm (Poor)";
+
+            document.getElementById('final-score').innerText = score;
+            document.getElementById('final-correct').innerText = correctCount;
+            document.getElementById('final-rank').innerText = rank;
+            document.getElementById('result-modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('result-modal').style.display = 'none';
+        }
+
+        window.onload = initQuiz;
+    </script>
+</body>
+</html>
