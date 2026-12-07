@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Bài tập Tiếng Anh: A / An / Some / Any (Question 38-72)</title>
+    <style>
+        :root {
+            --primary-blue: #e8f0fe;
+            --dark-blue: #1a73e8;
+            --border-color: #dadce0;
+            --correct-green: #1e8e3e;
+            --wrong-red: #d93025;
+            --trans-color: #5f6368;
+            --hint-bg: #fff8e1;
+            --hint-text: #f57f17;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            height: auto;
+            overflow: auto; 
+        }
+
+        /* === HEADER === */
+        .header {
+            background: white;
+            padding: 10px 20px;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 101;
+            flex-shrink: 0;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5em;
+            cursor: pointer;
+            color: #5f6368;
+            padding: 5px;
+        }
+
+        .header-title {
+            margin: 0;
+            font-size: 1.2em;
+            color: #202124;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background-color: #eee;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+
+        #progress-bar {
+            width: 0%;
+            height: 100%;
+            background-color: var(--dark-blue);
+            border-radius: 4px;
+            transition: width 0.4s ease;
+        }
+
+        /* === MAIN LAYOUT === */
+        .main-container {
+            display: flex;
+            flex: 1;
+            padding: 20px;
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            box-sizing: border-box;
+            overflow: visible;
+        }
+
+        /* === SIDEBAR === */
+        .sidebar {
+            width: 280px;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 100px);
+            overflow-y: auto;
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+            position: sticky;
+            top: 80px;
+            z-index: 1000;
+        }
+
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+        }
+
+        .stats-box {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #eee;
+        }
+        
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+            color: #333;
+        }
+        
+        .stat-value {
+            font-weight: bold;
+            color: var(--dark-blue);
+        }
+
+        .nav-container {
+            flex: 1;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+
+        .question-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+        }
+
+        .q-num {
+            aspect-ratio: 1;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.9em;
+            background: #fff;
+        }
+
+        .q-num.done-correct { background-color: #e6f4ea; border-color: var(--correct-green); color: var(--correct-green); font-weight: bold; }
+        .q-num.done-wrong { background-color: #fce8e6; border-color: var(--wrong-red); color: var(--wrong-red); font-weight: bold; }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--dark-blue);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1em;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* === QUIZ AREA === */
+        .quiz-area {
+            flex: 1;
+            padding-bottom: 20px;
+        }
+
+        .question-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .question-text {
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-bottom: 12px;
+            line-height: 1.5;
+            color: #202124;
+        }
+
+        .btn-hint-toggle {
+            align-self: flex-start;
+            background-color: white;
+            border: 1px solid #ffb74d;
+            color: #f57f17;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+
+        .hint-content {
+            display: none;
+            background-color: #fff3e0;
+            border-left: 4px solid #ffb74d;
+            padding: 10px 15px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            font-size: 0.95em;
+            color: #e65100;
+        }
+        .hint-content.show { display: block; animation: fadeIn 0.3s; }
+
+        .options-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .option-btn {
+            padding: 14px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: white;
+            text-align: left;
+            cursor: pointer;
+            font-size: 1em;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.4;
+            transition: background-color 0.2s;
+        }
+
+        .option-btn:active { background-color: #f1f3f4; }
+        .option-btn.disabled { cursor: default; opacity: 0.9; }
+        .option-btn.correct { background-color: #e6f4ea; border-color: var(--correct-green); color: var(--correct-green); }
+        .option-btn.wrong { background-color: #fce8e6; border-color: var(--wrong-red); color: var(--wrong-red); }
+
+        .btn-trans-toggle {
+            margin-top: 15px;
+            align-self: flex-start;
+            background: #f1f3f4;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            color: #555;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .btn-trans-toggle:disabled { opacity: 0.5; background-color: #eee; cursor: not-allowed; }
+
+        .trans-text {
+            display: none;
+            color: var(--trans-color);
+            font-style: italic;
+            font-size: 0.95em;
+            margin-top: 5px;
+            font-weight: normal;
+            border-top: 1px dashed #eee;
+            padding-top: 4px;
+        }
+        .trans-text.show { display: block; animation: fadeIn 0.3s; }
+
+        /* === ENHANCED EXPLANATION BOX === */
+        .explanation-box {
+            margin-top: 16px;
+            padding: 16px;
+            border-radius: 8px;
+            display: none;
+            font-size: 0.95em;
+            line-height: 1.6;
+            animation: fadeIn 0.3s;
+        }
+        .explanation-box.exp-correct {
+            background-color: #f1f8f4;
+            border-left: 4px solid var(--correct-green);
+            color: #1e4620;
+        }
+        .explanation-box.exp-wrong {
+            background-color: #fff8f7;
+            border-left: 4px solid var(--wrong-red);
+            color: #5c1914;
+        }
+        .exp-header {
+            font-weight: bold;
+            font-size: 1.02em;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .exp-list {
+            margin: 0;
+            padding-left: 18px;
+            color: #333;
+        }
+        .exp-list li {
+            margin-bottom: 5px;
+        }
+        .exp-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        /* === MODAL === */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            animation: zoomIn 0.3s;
+        }
+        .modal-score { font-size: 3.5em; font-weight: bold; color: var(--dark-blue); margin: 10px 0; }
+        .modal-details { margin: 20px 0; background: #f8f9fa; padding: 15px; border-radius: 8px; }
+        .modal-btn { padding: 12px 30px; background: var(--dark-blue); color: white; border: none; border-radius: 8px; font-size: 1.1em; cursor: pointer; width: 100%; }
+
+        /* === RESPONSIVE FIXES === */
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            .main-container { padding: 10px; display: block; height: auto; overflow: visible; }
+            .sidebar { position: fixed; top: 0; left: 0; width: 80%; max-width: 300px; height: 100%; margin: 0; border-radius: 0; border: none; transform: translateX(-100%); box-shadow: 2px 0 10px rgba(0,0,0,0.2); }
+            .sidebar.active { transform: translateX(0); }
+            .sidebar-overlay.active { display: block; }
+            .quiz-area { padding: 0; height: auto; overflow: visible; margin-bottom: 50px; }
+            .question-card { padding: 15px; margin-bottom: 15px; }
+            .options-list { grid-template-columns: 1fr; }
+            .header-title { font-size: 1em; }
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes zoomIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="header-top">
+            <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+            <h2 class="header-title">Bài tập Tiếng Anh: A / An / Some / Any (Question 38-72)</h2>
+        </div>
+        <div class="progress-container">
+            <div id="progress-bar"></div>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+        <div class="sidebar" id="sidebar">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h3 style="margin:0 0 10px 0; color:#444">Thống kê</h3>
+                <span onclick="toggleSidebar()" style="cursor:pointer; font-size:1.5em; color:#888; padding: 5px;" class="mobile-only">✕</span>
+            </div>
+            
+            <div class="stats-box">
+                <div class="stat-item">
+                    <span>Số câu đúng:</span>
+                    <span class="stat-value"><span id="stat-correct">0</span>/<span id="stat-total">35</span></span>
+                </div>
+                <div class="stat-item">
+                    <span>Điểm số:</span>
+                    <span class="stat-value"><span id="stat-score">0.0</span>/10</span>
+                </div>
+            </div>
+
+            <div class="nav-container">
+                <h4 style="margin:0 0 10px 0;">Câu hỏi</h4>
+                <div class="question-grid" id="q-nav"></div>
+            </div>
+
+            <button class="btn-submit" onclick="submitQuiz()">Nộp bài</button>
+        </div>
+
+        <div class="quiz-area" id="quiz-container"></div>
+    </div>
+
+    <div class="modal-overlay" id="result-modal">
+        <div class="modal-content">
+            <h2 style="color: #444; margin-top:0">Kết Quả</h2>
+            <div>Điểm số của bạn</div>
+            <div class="modal-score" id="final-score">0.0</div>
+            
+            <div class="modal-details">
+                <p>Số câu đúng: <b id="final-correct">0</b> / <span id="final-total">35</span></p>
+                <p>Xếp loại: <b id="final-rank" style="color: #e65100">---</b></p>
+            </div>
+            
+            <button class="modal-btn" onclick="closeModal()">Xem lại bài</button>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                q: "We have ___ exam tomorrow at school.",
+                qVi: "Ngày mai chúng tôi có một bài kiểm tra ở trường.",
+                key: ["exam (danh từ đếm được số ít)", "bắt đầu bằng nguyên âm /ɪ/"],
+                opts: ["any", "an", "some", "a"],
+                optsVi: ["bất kỳ", "một (trước nguyên âm)", "một vài", "một (trước phụ âm)"],
+                correct: 1,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Danh từ đếm được số ít <i>exam</i> (/ɪɡˈzæm/) bắt đầu bằng nguyên âm.</li>
+                    <li><b>Bản chất:</b> Mạo từ <b>an</b> dùng trước danh từ đếm được số ít bắt đầu bằng âm nguyên âm (u, e, o, a, i) → chọn <b>an</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>a</i> (dùng trước phụ âm); loại <i>some</i> và <i>any</i> (dùng cho danh từ số nhiều hoặc không đếm được).</li>
+                `
+            },
+            {
+                q: "My friend has ___ photos of her family on her phone.",
+                qVi: "Bạn tôi có một vài bức ảnh gia đình trên điện thoại của cô ấy.",
+                key: ["câu khẳng định", "photos (danh từ số nhiều)"],
+                opts: ["a", "any", "some", "an"],
+                optsVi: ["một", "bất kỳ", "một vài", "một"],
+                correct: 2,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Câu khẳng định + danh từ đếm được số nhiều <i>photos</i>.</li>
+                    <li><b>Bản chất:</b> <b>some</b> dùng trong câu khẳng định trước danh từ đếm được số nhiều hoặc danh từ không đếm được → chọn <b>some</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>a / an</i> (chỉ đi với danh từ số ít); loại <i>any</i> (thường dùng trong câu phủ định và nghi vấn).</li>
+                `
+            },
+            {
+                q: "My sister bought ___ umbrella because it was raining.",
+                qVi: "Chị gái tôi đã mua một chiếc ô vì trời đang mưa.",
+                key: ["umbrella (danh từ đếm được số ít)", "bắt đầu bằng nguyên âm /ʌ/"],
+                opts: ["some", "an", "any", "a"],
+                optsVi: ["một vài", "một (trước nguyên âm)", "bất kỳ", "một (trước phụ âm)"],
+                correct: 1,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Danh từ đếm được số ít <i>umbrella</i> (/ʌmˈbrelə/) bắt đầu bằng âm nguyên âm /ʌ/.</li>
+                    <li><b>Bản chất:</b> Trước danh từ số ít đếm được phát âm bắt đầu bằng nguyên âm ta dùng <b>an</b> → chọn <b>an</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>a</i> (dùng trước phụ âm); loại <i>some</i> và <i>any</i> (không đi với danh từ đếm được số ít).</li>
+                `
+            },
+            {
+                q: "Do you have ___ brothers or sisters?",
+                qVi: "Bạn có anh chị em nào không?",
+                key: ["câu nghi vấn (Do you have...?)", "brothers or sisters (số nhiều)"],
+                opts: ["an", "a", "some", "any"],
+                optsVi: ["một", "một", "một vài", "nào / bất kỳ"],
+                correct: 3,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Câu hỏi nghi vấn thông thường (<i>Do you have...?</i>) + danh từ số nhiều <i>brothers or sisters</i>.</li>
+                    <li><b>Bản chất:</b> Trong câu nghi vấn hỏi thông tin chung, ta dùng <b>any</b> trước danh từ số nhiều hoặc không đếm được → chọn <b>any</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>a / an</i> (chỉ dùng cho số ít); loại <i>some</i> (chỉ dùng trong câu hỏi khi mang ý mời mọc hoặc đề nghị).</li>
+                `
+            },
+            {
+                q: "They don’t have ___ free time today.",
+                qVi: "Hôm nay họ không có chút thời gian rảnh nào.",
+                key: ["câu phủ định (don't have)", "free time (không đếm được)"],
+                opts: ["an", "a", "any", "some"],
+                optsVi: ["một", "một", "chút nào / bất kỳ", "một ít"],
+                correct: 2,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Động từ phủ định <i>don't have</i> + danh từ không đếm được <i>free time</i>.</li>
+                    <li><b>Bản chất:</b> Trong câu phủ định, ta dùng <b>any</b> trước danh từ không đếm được hoặc danh từ số nhiều → chọn <b>any</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>a / an</i> (không đi với danh từ không đếm được); loại <i>some</i> (dùng trong câu khẳng định).</li>
+                `
+            },
+            {
+                q: "We need ___ help with our project.",
+                qVi: "Chúng tôi cần một chút sự giúp đỡ cho dự án của mình.",
+                key: ["câu khẳng định", "help (danh từ không đếm được)"],
+                opts: ["an", "any", "a", "some"],
+                optsVi: ["một", "bất kỳ", "một", "một chút / một ít"],
+                correct: 3,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Câu khẳng định + danh từ không đếm được <i>help</i> (sự giúp đỡ).</li>
+                    <li><b>Bản chất:</b> <b>some</b> đi với danh từ không đếm được trong câu khẳng định để chỉ một lượng không xác định → chọn <b>some</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>a / an</i> (không dùng với danh từ không đếm được); loại <i>any</i> (dùng cho câu phủ định/nghi vấn).</li>
+                `
+            },
+            {
+                q: "Are there ___ chairs in the classroom?",
+                qVi: "Có chiếc ghế nào trong lớp học không?",
+                key: ["câu nghi vấn (Are there...?)", "chairs (danh từ số nhiều)"],
+                opts: ["an", "a", "some", "any"],
+                optsVi: ["một", "một", "một vài", "nào / bất kỳ"],
+                correct: 3,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Cấu trúc câu hỏi <i>Are there...?</i> + danh từ đếm được số nhiều <i>chairs</i>.</li>
+                    <li><b>Bản chất:</b> Dùng <b>any</b> trong câu hỏi để hỏi về sự tồn tại của người/vật số nhiều → chọn <b>any</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>a / an</i> (dùng cho số ít); loại <i>some</i> (không dùng trong câu hỏi thông tin thuần túy).</li>
+                `
+            },
+            {
+                q: "There are ___ books on the desk.",
+                qVi: "Có một vài quyển sách ở trên bàn.",
+                key: ["câu khẳng định (There are)", "books (danh từ số nhiều)"],
+                opts: ["some", "an", "any", "a"],
+                optsVi: ["một vài", "một", "bất kỳ", "một"],
+                correct: 0,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Câu khẳng định số nhiều <i>There are</i> + danh từ số nhiều <i>books</i>.</li>
+                    <li><b>Bản chất:</b> Dùng <b>some</b> trước danh từ đếm được số nhiều trong câu khẳng định → chọn <b>some</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>a / an</i> (dùng cho số ít); loại <i>any</i> (dùng cho phủ định/nghi vấn).</li>
+                `
+            },
+            {
+                q: "Tom is reading ___ book about animals.",
+                qVi: "Tom đang đọc một quyển sách về các loài động vật.",
+                key: ["book (danh từ đếm được số ít)", "bắt đầu bằng phụ âm /b/"],
+                opts: ["an", "a", "any", "some"],
+                optsVi: ["một (trước nguyên âm)", "một (trước phụ âm)", "bất kỳ", "một vài"],
+                correct: 1,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Danh từ đếm được số ít <i>book</i> (/bʊk/) bắt đầu bằng âm phụ âm /b/.</li>
+                    <li><b>Bản chất:</b> Mạo từ <b>a</b> đứng trước danh từ đếm được số ít bắt đầu bằng phụ âm → chọn <b>a</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>an</i> (dùng trước nguyên âm); loại <i>some</i> và <i>any</i> (không đi với danh từ đếm được số ít).</li>
+                `
+            },
+            {
+                q: "Is there ___ milk for breakfast?",
+                qVi: "Có chút sữa nào cho bữa sáng không?",
+                key: ["câu nghi vấn (Is there...?)", "milk (danh từ không đếm được)"],
+                opts: ["some", "an", "a", "any"],
+                optsVi: ["một ít", "một", "một", "chút nào / bất kỳ"],
+                correct: 3,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Câu hỏi <i>Is there...?</i> + danh từ không đếm được <i>milk</i> (sữa).</li>
+                    <li><b>Bản chất:</b> Dùng <b>any</b> trong câu nghi vấn trước danh từ không đếm được → chọn <b>any</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>a / an</i> (không dùng với danh từ không đếm được); loại <i>some</i> (dùng trong câu khẳng định hoặc câu mời).</li>
+                `
+            },
+            {
+                q: "Tom has ___ umbrella because it is raining.",
+                qVi: "Tom có một chiếc ô vì trời đang mưa.",
+                key: ["umbrella (danh từ đếm được số ít)", "bắt đầu bằng nguyên âm /ʌ/"],
+                opts: ["a", "any", "an", "some"],
+                optsVi: ["một (trước phụ âm)", "bất kỳ", "một (trước nguyên âm)", "một vài"],
+                correct: 2,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Danh từ đếm được số ít <i>umbrella</i> bắt đầu bằng âm nguyên âm /ʌ/.</li>
+                    <li><b>Bản chất:</b> Mạo từ <b>an</b> dùng trước danh từ đếm được số ít mở đầu bằng nguyên âm → chọn <b>an</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>a</i> (dùng trước phụ âm); loại <i>some</i> và <i>any</i> (không dùng cho danh từ đếm được số ít).</li>
+                `
+            },
+            {
+                q: "The library has ___ interesting books.",
+                qVi: "Thư viện có một vài quyển sách thú vị.",
+                key: ["câu khẳng định", "interesting books (danh từ số nhiều)"],
+                opts: ["some", "any", "an", "a"],
+                optsVi: ["một vài", "bất kỳ", "một", "một"],
+                correct: 0,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Câu khẳng định + cụm danh từ số nhiều <i>interesting books</i> (chú ý danh từ chính <i>books</i> có <i>s</i>).</li>
+                    <li><b>Bản chất:</b> Dù tính từ <i>interesting</i> bắt đầu bằng nguyên âm, nhưng danh từ chính <i>books</i> ở dạng số nhiều nên phải dùng <b>some</b> → chọn <b>some</b>.</li>
+                    <li><b>Loại trừ:</b> Bẫy thường gặp là nhìn thấy <i>interesting</i> liền chọn <i>an</i>, nhưng <i>an</i> chỉ dùng cho danh từ số ít; loại <i>a</i> (số ít) và <i>any</i> (phủ định/nghi vấn).</li>
+                `
+            },
+            {
+                q: "My dad cooked ___ amazing meal for the family.",
+                qVi: "Bố tôi đã nấu một bữa ăn tuyệt vời cho cả gia đình.",
+                key: ["amazing meal (cụm danh từ số ít)", "amazing bắt đầu bằng nguyên âm /ə/"],
+                opts: ["a", "an", "any", "some"],
+                optsVi: ["một (trước phụ âm)", "một (trước nguyên âm)", "bất kỳ", "một vài"],
+                correct: 1,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Cụm danh từ đếm được số ít <i>amazing meal</i>, từ đứng ngay sau chỗ trống là <i>amazing</i> (/əˈmeɪzɪŋ/) bắt đầu bằng nguyên âm.</li>
+                    <li><b>Bản chất:</b> Việc chọn <i>a</i> hay <i>an</i> phụ thuộc vào âm đầu tiên của từ đứng liền sau nó (<i>amazing</i>) → chọn <b>an</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>a</i> (dùng trước âm phụ âm); loại <i>some</i> và <i>any</i> (không đi với danh từ đếm được số ít).</li>
+                `
+            },
+            {
+                q: "We don’t have ___ lessons on Sunday.",
+                qVi: "Chúng tôi không có tiết học nào vào Chủ nhật.",
+                key: ["câu phủ định (don't have)", "lessons (danh từ số nhiều)"],
+                opts: ["some", "any", "an", "a"],
+                optsVi: ["một vài", "nào / bất kỳ", "một", "một"],
+                correct: 1,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Câu phủ định <i>don't have</i> + danh từ số nhiều <i>lessons</i>.</li>
+                    <li><b>Bản chất:</b> Trong câu phủ định, dùng <b>any</b> trước danh từ đếm được số nhiều → chọn <b>any</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>some</i> (dùng trong câu khẳng định); loại <i>a / an</i> (chỉ dùng cho danh từ số ít).</li>
+                `
+            },
+            {
+                q: "He has ___ apple in his lunchbox.",
+                qVi: "Cậu ấy có một quả táo trong hộp cơm trưa của mình.",
+                key: ["apple (danh từ đếm được số ít)", "bắt đầu bằng nguyên âm /æ/"],
+                opts: ["any", "an", "some", "a"],
+                optsVi: ["bất kỳ", "một (trước nguyên âm)", "một vài", "một (trước phụ âm)"],
+                correct: 1,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Danh từ đếm được số ít <i>apple</i> (/ˈæpl/) bắt đầu bằng nguyên âm.</li>
+                    <li><b>Bản chất:</b> Dùng mạo từ <b>an</b> trước danh từ đếm được số ít bắt đầu bằng âm nguyên âm → chọn <b>an</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>a</i> (trước phụ âm); loại <i>some</i> và <i>any</i> (không dùng cho danh từ đếm được số ít).</li>
+                `
+            },
+            {
+                q: "Would you like ___ cookies?",
+                qVi: "Bạn có muốn dùng một ít bánh quy không?",
+                key: ["Would you like...? (câu mời)", "cookies (danh từ số nhiều)"],
+                opts: ["any", "some", "a", "an"],
+                optsVi: ["bất kỳ", "một ít / một vài", "một", "một"],
+                correct: 1,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Mẫu câu mời mọc lịch sự <i>Would you like...?</i> + danh từ số nhiều <i>cookies</i>.</li>
+                    <li><b>Bản chất:</b> Ngoại lệ quan trọng: Trong câu hỏi mang tính chất <b>mời mọc hoặc đề nghị</b> (<i>Would you like...? / Can I have...?</i>), ta dùng <b>some</b> thay vì <i>any</i> → chọn <b>some</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>any</i> (chỉ dùng cho câu hỏi thông tin thông thường); loại <i>a / an</i> (không đi với danh từ số nhiều).</li>
+                `
+            },
+            {
+                q: "I invited ___ friends to my birthday party.",
+                qVi: "Tôi đã mời một vài người bạn đến bữa tiệc sinh nhật của mình.",
+                key: ["câu khẳng định", "friends (danh từ số nhiều)"],
+                opts: ["an", "some", "a", "any"],
+                optsVi: ["một", "một vài", "một", "bất kỳ"],
+                correct: 1,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Câu khẳng định + danh từ đếm được số nhiều <i>friends</i>.</li>
+                    <li><b>Bản chất:</b> <b>some</b> đứng trước danh từ số nhiều trong câu khẳng định để chỉ một nhóm người không xác định rõ số lượng → chọn <b>some</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>a / an</i> (dùng cho số ít); loại <i>any</i> (dùng cho phủ định/nghi vấn).</li>
+                `
+            },
+            {
+                q: "I need ___ help with my English exercises.",
+                qVi: "Tôi cần một chút sự giúp đỡ với các bài tập tiếng Anh của mình.",
+                key: ["câu khẳng định", "help (danh từ không đếm được)"],
+                opts: ["a", "any", "an", "some"],
+                optsVi: ["một", "bất kỳ", "một", "một chút / một ít"],
+                correct: 3,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Câu khẳng định + danh từ không đếm được <i>help</i>.</li>
+                    <li><b>Bản chất:</b> Dùng <b>some</b> trước danh từ không đếm được trong câu khẳng định → chọn <b>some</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>a / an</i> (không đi với danh từ không đếm được); loại <i>any</i> (dùng trong câu phủ định/nghi vấn).</li>
+                `
+            },
+            {
+                q: "Sarah bought ____ small gift.",
+                qVi: "Sarah đã mua một món quà nhỏ.",
+                key: ["small gift (cụm danh từ số ít)", "small bắt đầu bằng phụ âm /s/"],
+                opts: ["an", "a", "some", "any"],
+                optsVi: ["một (trước nguyên âm)", "một (trước phụ âm)", "một vài", "bất kỳ"],
+                correct: 1,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Cụm danh từ đếm được số ít <i>small gift</i>, tính từ <i>small</i> (/smɔːl/) bắt đầu bằng âm phụ âm /s/.</li>
+                    <li><b>Bản chất:</b> Dùng mạo từ <b>a</b> trước cụm danh từ đếm được số ít bắt đầu bằng phụ âm → chọn <b>a</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>an</i> (dùng trước nguyên âm); loại <i>some</i> và <i>any</i> (không dùng cho danh từ đếm được số ít).</li>
+                `
+            },
+            {
+                q: "I don’t have ___ pencils in my school bag.",
+                qVi: "Tôi không có chiếc bút chì nào trong cặp sách của mình.",
+                key: ["câu phủ định (don't have)", "pencils (danh từ số nhiều)"],
+                opts: ["a", "any", "some", "an"],
+                optsVi: ["một", "nào / bất kỳ", "một vài", "một"],
+                correct: 1,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Câu phủ định <i>don't have</i> + danh từ đếm được số nhiều <i>pencils</i>.</li>
+                    <li><b>Bản chất:</b> Trong câu phủ định, dùng <b>any</b> trước danh từ số nhiều → chọn <b>any</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>some</i> (dùng cho khẳng định); loại <i>a / an</i> (chỉ dùng cho số ít).</li>
+                `
+            },
+            {
+                q: "She doesn’t want ___ friends to come to the party.",
+                qVi: "Cô ấy không muốn bất kỳ người bạn nào đến bữa tiệc.",
+                key: ["câu phủ định (doesn't want)", "friends (danh từ số nhiều)"],
+                opts: ["an", "any", "some", "a"],
+                optsVi: ["một", "bất kỳ / nào", "một vài", "một"],
+                correct: 1,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Trợ động từ phủ định <i>doesn't want</i> + danh từ số nhiều <i>friends</i>.</li>
+                    <li><b>Bản chất:</b> Dùng <b>any</b> trong câu phủ định trước danh từ đếm được số nhiều → chọn <b>any</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>some</i> (dùng trong câu khẳng định); loại <i>a / an</i> (chỉ dùng cho danh từ số ít).</li>
+                `
+            },
+            {
+                q: "There are ___ new students in my class this year.",
+                qVi: "Năm nay có một vài học sinh mới trong lớp của tôi.",
+                key: ["câu khẳng định (There are)", "new students (danh từ số nhiều)"],
+                opts: ["a", "an", "some", "any"],
+                optsVi: ["một", "một", "một vài", "bất kỳ"],
+                correct: 2,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Câu khẳng định <i>There are</i> + danh từ đếm được số nhiều <i>new students</i>.</li>
+                    <li><b>Bản chất:</b> Dùng <b>some</b> trước danh từ số nhiều trong câu khẳng định → chọn <b>some</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>a / an</i> (dùng cho số ít); loại <i>any</i> (dùng cho phủ định/nghi vấn).</li>
+                `
+            },
+            {
+                q: "Can I borrow ___ pens?",
+                qVi: "Tôi có thể mượn một vài chiếc bút được không?",
+                key: ["Can I borrow...? (câu đề nghị/xin phép)", "pens (danh từ số nhiều)"],
+                opts: ["some", "an", "a", "any"],
+                optsVi: ["một vài", "một", "một", "bất kỳ"],
+                correct: 0,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Mẫu câu xin phép / đề nghị <i>Can I borrow...?</i> + danh từ số nhiều <i>pens</i>.</li>
+                    <li><b>Bản chất:</b> Trong câu hỏi mang ý xin phép hoặc đề nghị (<i>Can I...? / Could I...?</i>), người nói kỳ vọng câu trả lời "Có" nên dùng <b>some</b> → chọn <b>some</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>any</i> (dùng trong câu hỏi thông tin thuần túy); loại <i>a / an</i> (không đi với danh từ số nhiều <i>pens</i>).</li>
+                `
+            },
+            {
+                q: "Do you know ___ good places to study?",
+                qVi: "Bạn có biết địa điểm tốt nào để học bài không?",
+                key: ["câu nghi vấn (Do you know...?)", "good places (danh từ số nhiều)"],
+                opts: ["some", "an", "a", "any"],
+                optsVi: ["một vài", "một", "một", "nào / bất kỳ"],
+                correct: 3,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Câu hỏi thông tin <i>Do you know...?</i> + danh từ số nhiều <i>good places</i>.</li>
+                    <li><b>Bản chất:</b> Dùng <b>any</b> trong câu nghi vấn thông thường trước danh từ đếm được số nhiều → chọn <b>any</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>some</i> (không phải câu mời/xin phép); loại <i>a / an</i> (không dùng với danh từ số nhiều).</li>
+                `
+            },
+            {
+                q: "I don’t have ___ homework today.",
+                qVi: "Hôm nay tôi không có bài tập về nhà nào cả.",
+                key: ["câu phủ định (don't have)", "homework (không đếm được)"],
+                opts: ["some", "an", "a", "any"],
+                optsVi: ["một ít", "một", "một", "nào / bất kỳ"],
+                correct: 3,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Câu phủ định <i>don't have</i> + danh từ không đếm được <i>homework</i>.</li>
+                    <li><b>Bản chất:</b> Dùng <b>any</b> trong câu phủ định trước danh từ không đếm được → chọn <b>any</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>some</i> (dùng trong câu khẳng định); loại <i>a / an</i> (<i>homework</i> không đếm được nên không dùng <i>a/an</i>).</li>
+                `
+            },
+            {
+                q: "I can’t find ___ paper for my project.",
+                qVi: "Tôi không thể tìm thấy tờ giấy nào cho dự án của mình.",
+                key: ["câu phủ định (can't find)", "paper (danh từ không đếm được)"],
+                opts: ["any", "some", "a", "an"],
+                optsVi: ["nào / bất kỳ", "một ít", "một", "một"],
+                correct: 0,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Động từ phủ định <i>can't find</i> + danh từ không đếm được <i>paper</i> (chất liệu giấy nói chung).</li>
+                    <li><b>Bản chất:</b> Dùng <b>any</b> trong câu phủ định trước danh từ không đếm được → chọn <b>any</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>some</i> (dùng cho câu khẳng định); loại <i>a / an</i> (khi <i>paper</i> mang nghĩa chất liệu giấy thì là danh từ không đếm được).</li>
+                `
+            },
+            {
+                q: "My teacher gave us ___ homework today.",
+                qVi: "Hôm nay giáo viên của chúng tôi đã giao một ít bài tập về nhà.",
+                key: ["câu khẳng định", "homework (danh từ không đếm được)"],
+                opts: ["some", "a", "any", "an"],
+                optsVi: ["một ít", "một", "bất kỳ", "một"],
+                correct: 0,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Câu khẳng định + danh từ không đếm được <i>homework</i>.</li>
+                    <li><b>Bản chất:</b> Dùng <b>some</b> trước danh từ không đếm được trong câu khẳng định → chọn <b>some</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>a / an</i> (vì <i>homework</i> là danh từ không đếm được); loại <i>any</i> (dùng trong câu phủ định/nghi vấn).</li>
+                `
+            },
+            {
+                q: "We saw ___ teacher in the hallway.",
+                qVi: "Chúng tôi đã nhìn thấy một giáo viên ở hành lang.",
+                key: ["teacher (danh từ đếm được số ít)", "bắt đầu bằng phụ âm /t/"],
+                opts: ["a", "some", "any", "an"],
+                optsVi: ["một (trước phụ âm)", "một vài", "bất kỳ", "một (trước nguyên âm)"],
+                correct: 0,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Danh từ đếm được số ít <i>teacher</i> (/ˈtiːtʃər/) bắt đầu bằng âm phụ âm /t/.</li>
+                    <li><b>Bản chất:</b> Mạo từ <b>a</b> đứng trước danh từ đếm được số ít bắt đầu bằng phụ âm → chọn <b>a</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>an</i> (dùng trước nguyên âm); loại <i>some</i> và <i>any</i> (không đi với danh từ đếm được số ít).</li>
+                `
+            },
+            {
+                q: "My sister wants ___ orange notebook for school.",
+                qVi: "Em gái tôi muốn một quyển vở màu cam để đi học.",
+                key: ["orange notebook (cụm danh từ số ít)", "orange bắt đầu bằng nguyên âm /ɒ/"],
+                opts: ["any", "some", "a", "an"],
+                optsVi: ["bất kỳ", "một vài", "một (trước phụ âm)", "một (trước nguyên âm)"],
+                correct: 3,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Cụm danh từ đếm được số ít <i>orange notebook</i>, tính từ <i>orange</i> (/ˈɒrɪndʒ/) bắt đầu bằng âm nguyên âm.</li>
+                    <li><b>Bản chất:</b> Mạo từ <b>an</b> dùng trước cụm danh từ số ít có từ liền sau bắt đầu bằng âm nguyên âm → chọn <b>an</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>a</i> (dùng trước phụ âm); loại <i>some</i> và <i>any</i> (không dùng cho danh từ đếm được số ít).</li>
+                `
+            },
+            {
+                q: "Would you like ___ juice?",
+                qVi: "Bạn có muốn uống một chút nước ép không?",
+                key: ["Would you like...? (câu mời)", "juice (danh từ không đếm được)"],
+                opts: ["an", "some", "any", "a"],
+                optsVi: ["một", "một chút / một ít", "bất kỳ", "một"],
+                correct: 1,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Câu mời lịch sự <i>Would you like...?</i> + danh từ không đếm được <i>juice</i>.</li>
+                    <li><b>Bản chất:</b> Trong lời mời mọc (<i>Would you like...?</i>), ta luôn dùng <b>some</b> trước danh từ không đếm được hoặc số nhiều → chọn <b>some</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>any</i> (dùng trong câu hỏi thông tin thông thường); loại <i>a / an</i> (không đi với danh từ không đếm được <i>juice</i>).</li>
+                `
+            },
+            {
+                q: "My mom bought ___ fruit for the family.",
+                qVi: "Mẹ tôi đã mua một ít trái cây cho gia đình.",
+                key: ["câu khẳng định", "fruit (danh từ không đếm được)"],
+                opts: ["a", "an", "some", "any"],
+                optsVi: ["một", "một", "một ít", "bất kỳ"],
+                correct: 2,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Câu khẳng định + danh từ không đếm được <i>fruit</i> (hoa quả nói chung).</li>
+                    <li><b>Bản chất:</b> Dùng <b>some</b> trước danh từ không đếm được trong câu khẳng định → chọn <b>some</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>a / an</i> (vì <i>fruit</i> ở đây là danh từ không đếm được); loại <i>any</i> (dùng trong câu phủ định/nghi vấn).</li>
+                `
+            },
+            {
+                q: "I don’t see ___ family members here.",
+                qVi: "Tôi không thấy thành viên gia đình nào ở đây cả.",
+                key: ["câu phủ định (don't see)", "family members (danh từ số nhiều)"],
+                opts: ["some", "any", "an", "a"],
+                optsVi: ["một vài", "nào / bất kỳ", "một", "một"],
+                correct: 1,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Câu phủ định <i>don't see</i> + danh từ số nhiều <i>family members</i>.</li>
+                    <li><b>Bản chất:</b> Dùng <b>any</b> trong câu phủ định trước danh từ đếm được số nhiều → chọn <b>any</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>some</i> (dùng cho khẳng định); loại <i>a / an</i> (chỉ dùng cho danh từ số ít).</li>
+                `
+            },
+            {
+                q: "Are there ___ students in the classroom?",
+                qVi: "Có học sinh nào trong lớp học không?",
+                key: ["câu nghi vấn (Are there...?)", "students (danh từ số nhiều)"],
+                opts: ["some", "an", "a", "any"],
+                optsVi: ["một vài", "một", "một", "nào / bất kỳ"],
+                correct: 3,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Câu hỏi nghi vấn <i>Are there...?</i> + danh từ số nhiều <i>students</i>.</li>
+                    <li><b>Bản chất:</b> Dùng <b>any</b> trong câu nghi vấn thông thường trước danh từ đếm được số nhiều → chọn <b>any</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>some</i> (không dùng trong câu hỏi thông tin thuần túy); loại <i>a / an</i> (chỉ dùng cho số ít).</li>
+                `
+            },
+            {
+                q: "Do you have ___ brothers or sisters?",
+                qVi: "Bạn có anh chị em nào không?",
+                key: ["câu nghi vấn (Do you have...?)", "brothers or sisters (số nhiều)"],
+                opts: ["some", "a", "an", "any"],
+                optsVi: ["một vài", "một", "một", "nào / bất kỳ"],
+                correct: 3,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Câu hỏi <i>Do you have...?</i> + danh từ đếm được số nhiều <i>brothers or sisters</i>.</li>
+                    <li><b>Bản chất:</b> Dùng <b>any</b> trong câu nghi vấn thông thường trước danh từ số nhiều → chọn <b>any</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>some</i> (chỉ dùng trong câu mời/đề nghị); loại <i>a / an</i> (chỉ dùng cho danh từ số ít).</li>
+                `
+            },
+            {
+                q: "Anna wants to be ___ artist in the future.",
+                qVi: "Anna muốn trở thành một họa sĩ trong tương lai.",
+                key: ["artist (danh từ nghề nghiệp số ít)", "bắt đầu bằng nguyên âm /ɑː/"],
+                opts: ["any", "an", "a", "some"],
+                optsVi: ["bất kỳ", "một (trước nguyên âm)", "một (trước phụ âm)", "một vài"],
+                correct: 1,
+                exp: `
+                    <li><b>Dấu hiệu:</b> Danh từ chỉ nghề nghiệp đếm được số ít <i>artist</i> (/ˈɑːtɪst/) bắt đầu bằng nguyên âm.</li>
+                    <li><b>Bản chất:</b> Khi nói về nghề nghiệp của một người, ta dùng mạo từ <i>a / an</i>; vì <i>artist</i> bắt đầu bằng nguyên âm nên dùng <b>an</b> → chọn <b>an</b>.</li>
+                    <li><b>Loại trừ:</b> Loại <i>a</i> (dùng trước phụ âm); loại <i>some</i> và <i>any</i> (không dùng cho danh từ đếm được số ít).</li>
+                `
+            }
+        ];
+
+        let answeredSet = new Set();
+        let correctCount = 0;
+        const totalCount = quizData.length;
+
+        function initQuiz() {
+            const container = document.getElementById('quiz-container');
+            const nav = document.getElementById('q-nav');
+            document.getElementById('stat-total').innerText = totalCount;
+            document.getElementById('final-total').innerText = totalCount;
+
+            quizData.forEach((item, index) => {
+                const displayIndex = index + 38; // Bắt đầu từ Question 38
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                card.id = `q-card-${index}`;
+                
+                card.innerHTML = `
+                    <div class="question-text">
+                        Question ${displayIndex}. ${item.q}
+                        <div class="trans-text" id="trans-q-${index}">${item.qVi}</div>
+                    </div>
+
+                    <button class="btn-hint-toggle" onclick="toggleHint(${index})">
+                        💡 Gợi ý
+                    </button>
+                    <div class="hint-content" id="hint-box-${index}">
+                        <strong>Keywords:</strong> ${item.key.join('; ')}
+                    </div>
+
+                    <div class="options-list">
+                        ${item.opts.map((opt, i) => `
+                            <button class="option-btn" onclick="checkAnswer(this, ${index}, ${i})">
+                                <span><b>${String.fromCharCode(65 + i)}.</b> ${opt}</span>
+                                <span class="trans-text" id="trans-opt-${index}-${i}">(${item.optsVi[i]})</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                    
+                    <div class="explanation-box" id="exp-${index}"></div>
+
+                    <button class="btn-trans-toggle" id="btn-trans-${index}" onclick="toggleTrans(${index})" disabled title="Hãy chọn đáp án trước để xem dịch nghĩa">
+                        🔒 Dịch nghĩa
+                    </button>
+                `;
+                container.appendChild(card);
+
+                const qNum = document.createElement('div');
+                qNum.className = 'q-num';
+                qNum.id = `nav-${index}`;
+                qNum.innerText = displayIndex;
+                qNum.onclick = () => {
+                    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    if(window.innerWidth <= 768) toggleSidebar();
+                };
+                nav.appendChild(qNum);
+            });
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+            
+            if(sidebar.classList.contains('active')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        function toggleHint(index) {
+            document.getElementById(`hint-box-${index}`).classList.toggle('show');
+        }
+
+        function setTransState(index, show) {
+            const qTrans = document.getElementById(`trans-q-${index}`);
+            const btn = document.getElementById(`btn-trans-${index}`);
+            
+            if (show) {
+                qTrans.classList.add('show');
+                for (let i = 0; i < 4; i++) {
+                    const optTrans = document.getElementById(`trans-opt-${index}-${i}`);
+                    if(optTrans) optTrans.classList.add('show');
+                }
+                btn.innerHTML = '🌐 Ẩn dịch nghĩa';
+                btn.style.backgroundColor = '#e8f0fe';
+                btn.style.color = '#1a73e8';
+            } else {
+                qTrans.classList.remove('show');
+                for (let i = 0; i < 4; i++) {
+                    const optTrans = document.getElementById(`trans-opt-${index}-${i}`);
+                    if(optTrans) optTrans.classList.remove('show');
+                }
+                btn.innerHTML = '🌐 Dịch nghĩa';
+                btn.style.backgroundColor = '#f1f3f4';
+                btn.style.color = '#555';
+            }
+        }
+
+        function toggleTrans(index) {
+            const qTrans = document.getElementById(`trans-q-${index}`);
+            const isCurrentlyShown = qTrans.classList.contains('show');
+            setTransState(index, !isCurrentlyShown);
+        }
+
+        function updateStats() {
+            document.getElementById('stat-correct').innerText = correctCount;
+            const score = (correctCount / totalCount * 10).toFixed(1);
+            document.getElementById('stat-score').innerText = score;
+        }
+
+        function checkAnswer(btn, qIndex, optIndex) {
+            if (answeredSet.has(qIndex)) return;
+            answeredSet.add(qIndex);
+
+            const buttons = btn.parentElement.querySelectorAll('.option-btn');
+            const correctIndex = quizData[qIndex].correct;
+            const expBox = document.getElementById(`exp-${qIndex}`);
+            const transBtn = document.getElementById(`btn-trans-${qIndex}`);
+            const navNum = document.getElementById(`nav-${qIndex}`);
+
+            if (transBtn.hasAttribute('disabled')) {
+                transBtn.removeAttribute('disabled');
+                transBtn.innerHTML = '🌐 Dịch nghĩa';
+            }
+
+            const isCorrect = (optIndex === correctIndex);
+
+            if (isCorrect) {
+                btn.classList.add('correct');
+                navNum.classList.add('done-correct');
+                correctCount++;
+                expBox.classList.add('exp-correct');
+                expBox.innerHTML = `
+                    <span class="exp-header">✅ Chính xác! Cùng chốt lại kiến thức nhé:</span>
+                    <ul class="exp-list">${quizData[qIndex].exp}</ul>
+                `;
+            } else {
+                btn.classList.add('wrong');
+                navNum.classList.add('done-wrong');
+                buttons[correctIndex].classList.add('correct');
+                expBox.classList.add('exp-wrong');
+                expBox.innerHTML = `
+                    <span class="exp-header">❌ Chưa chính xác! Xem lỗi sai thường gặp ở câu này:</span>
+                    <ul class="exp-list">${quizData[qIndex].exp}</ul>
+                `;
+                setTransState(qIndex, true);
+            }
+
+            updateStats();
+            buttons.forEach(b => b.classList.add('disabled'));
+
+            const percent = (answeredSet.size / quizData.length) * 100;
+            document.getElementById('progress-bar').style.width = percent + '%';
+
+            expBox.style.display = 'block';
+        }
+
+        function submitQuiz() {
+            if (window.innerWidth <= 768) {
+                toggleSidebar();
+            }
+            
+            if (answeredSet.size < totalCount) {
+                const confirmSubmit = confirm(`Bạn mới làm ${answeredSet.size}/${totalCount} câu. Bạn có chắc muốn nộp bài không?`);
+                if (!confirmSubmit) return;
+            }
+
+            const score = (correctCount / totalCount * 10).toFixed(1);
+            let rank = "";
+            if(score >= 9) rank = "Xuất sắc (Excellent)";
+            else if(score >= 8) rank = "Giỏi (Good)";
+            else if(score >= 6.5) rank = "Khá (Fair)";
+            else if(score >= 5) rank = "Trung bình (Average)";
+            else rank = "Cần cố gắng thêm (Poor)";
+
+            document.getElementById('final-score').innerText = score;
+            document.getElementById('final-correct').innerText = correctCount;
+            document.getElementById('final-rank').innerText = rank;
+            document.getElementById('result-modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('result-modal').style.display = 'none';
+        }
+
+        window.onload = initQuiz;
+    </script>
+</body>
+</html>
